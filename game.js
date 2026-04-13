@@ -18,7 +18,7 @@ class Ship{
 }
 
 class Gameboard{
-    //fucntion when called records ships and their coords
+
     constructor(){
         this.coordinates = {};
         this.missed = [];
@@ -54,3 +54,11 @@ class Gameboard{
         }
     }
 }
+
+class Player{
+    constructor(){
+        this.board = Gameboard();
+    }
+}
+
+export {Ship,Gameboard,Player}
