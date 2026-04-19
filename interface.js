@@ -1,7 +1,8 @@
-function renderGrid(sketch){
+function renderGrid(sketch,player){
     let body = document.querySelector('body');
     let grid = document.createElement('div');
-    grid.classList.add('grid')
+    grid.classList.add('grid');
+    grid.id = player;
 
     let height = 10;
     let sq = 40;
@@ -15,6 +16,7 @@ function renderGrid(sketch){
             let cls = sketch[r][c];
             //console.log(cls)
             square.classList.add(cls); // here we wanna satrt creatinf ships
+            square.id = `${r}${c}`;
             grid.appendChild(square);
         }
     }
@@ -30,12 +32,12 @@ function placeShipAtRandomLocation(side,location){
 
 function createGrid(symbol){
 
-    const grid = Array.from({ length: 10 }, () => Array(10).fill(symbol));
+    const grid = Array.from({ length: 10 }, () => Array(10).fill(','));
     createRandomShips(grid[2],4);
     createRandomShips(grid[8],5);
 
     console.log(grid)
-    renderGrid(grid);
+    renderGrid(grid,symbol);
 
 
 }
@@ -43,10 +45,13 @@ function createGrid(symbol){
 //function to just populate for demo then replaced with actual functional function
 function createRandomShips(row,len){
     for(let i = 0 ;i<len;i++){
-        row[i] = row[i].toUpperCase();
+        row[i] = 'ship';
     }
 }
 
-createGrid("s")
+createGrid('first')
 
-createGrid("c")
+createGrid('second')
+
+//cleaner alt:replace those char classes with ship then add id for each sqaure containing coords,then create two grids attach event listerers to them(event delegation)
+//this way we just comapre the grid with the current player

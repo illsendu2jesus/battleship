@@ -2,13 +2,11 @@
 *{
     box-sizing:border-box;
 }
-.S{
+.ship{
     background-color: blue;
 }
 
-.C{
-    background-color: red;
-}
+
 
 .grid{
     height: 400px;
