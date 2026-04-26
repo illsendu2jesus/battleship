@@ -27,7 +27,7 @@ class Gameboard{
     }
 
     recordShipCoords(length,start,end){
-        let ship = Ship(length)
+        let ship = new Ship(length)
         this.coordinates[ship]={
             start:start,
             end:end,}
