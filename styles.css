@@ -5,7 +5,9 @@
 .ship{
     background-color: blue;
 }
-
+.ship-hit{
+    background-color: red ;
+}
 
 
 .grid{

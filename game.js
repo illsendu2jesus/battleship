@@ -20,7 +20,7 @@ class Ship{
 class Gameboard{
 
     constructor(){
-        this.coordinates = {};
+        this.coordinates = new Map();
         this.missed = [];
         this.hits = 0;
 
@@ -28,36 +28,36 @@ class Gameboard{
 
     recordShipCoords(length,start,end){
         let ship = new Ship(length)
-        this.coordinates[ship]={
-            start:start,
-            end:end,}
+        this.coordinates.set(ship,{
+            start,
+            end
+        });
         this.hits += length;
     }
 
-    receiveAttack(pairOfCords){
+    receiveAttack(xy){
 
-        let row,col = pairOfCords.split(',');
+        //let row,col = pairOfCords.split(',');
+        //console.log(row,col,this.coordinates)
 
-        for(let ship in this.coordinates){
-            let start = this.coordinates[ship].start;
-            let end = this.coordinates[ship].end;
+        for(let [ship,coords] of this.coordinates){
 
-            if(row==start[0]){
-                if((col==start[2]) || (col==end[2]) || (col>start[2]&&col<end[2])){
-                    ship.hit();
-                    this.hits--;
-                }
+            let {start,end} = coords;
+
+            console.log(this.hits)
+
+            if((xy==start) || (xy==end) || (xy>start&&xy<end)){
+
+                ship.hit();
+                this.hits--;
+                console.log(this.hits,ship.isSunk())
             }
-            else{
-                this.missed.push(pairOfCords)
-            }
-        }
-    }
+        }}
 }
 
 class Player{
     constructor(){
-        this.board = Gameboard();
+        this.board = new Gameboard();
     }
 }
 

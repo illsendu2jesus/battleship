@@ -1,5 +1,8 @@
 import { Ship,Gameboard,Player } from "./game.js";
 
+let currentPlayer = 'first';
+let players = {};
+
 
 function renderGrid(sketch,player){
     let body = document.querySelector('body');
@@ -24,7 +27,21 @@ function renderGrid(sketch,player){
         }
     }
     //grid.addEventListener('click',)
-    body.appendChild(grid)
+    body.appendChild(grid);
+    grid.addEventListener('click',(e)=>{handleclick(e,grid.id)})
+}
+
+function handleclick(e,sym){
+    //console.log(e.target,sym)
+    if(sym!=currentPlayer){
+        let ship = e.target.classList[0];
+        if(ship=='ship'){
+            e.target.classList.add('ship-hit');
+            players[sym].receiveAttack(e.target.id)
+            //we need ti handle cases for when the player clicks an already hit square
+            currentPlayer = sym;
+        }
+    }
 }
 
 function placeShipAtRandomLocation(side,location){
@@ -39,14 +56,15 @@ function createGrid(symbol){
     const grid = Array.from({ length: 10 }, () => Array(10).fill(','));
     //create the players objectsv to handle score hits
     let player = new Gameboard();
+    players[symbol] = player;
     
 
     //let row = grid[2];
     let width = 4;
 
     createRandomShips(grid[2],width);
-    let [r,c] = calculateShipProportions(2,width)
-    //console.log(c)
+    let [r,c] = [...calculateShipProportions(2,width)]
+    console.log(r,c)
     player.recordShipCoords(width,r.toString(),c.toString());
     console.log(player.coordinates)
 
@@ -72,9 +90,10 @@ createGrid('second')
 function calculateShipProportions(row,width){
     let start = `${row}${0}`;
     let end = `${row}${width-1}`;
-    return (start,end);
+    //console.log(start,end)
+    return [start,end];
 }
 
 
-//cleaner alt:replace those char classes with ship then add id for each sqaure containing coords,then create two grids attach event listerers to them(event delegation)
-//this way we just comapre the grid with the current player
+//next step store the players in some staorage so that we can access the ship properties
+//ds would look liek this:dict={x:player1;y:player2}
