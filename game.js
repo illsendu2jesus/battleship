@@ -11,9 +11,9 @@ class Ship{
     isSunk(){
         if(this.hitsNum==this.length){
             this.sunk = true;
-            //return true
+            return true
         }
-        //return false
+        return false
     }
 }
 
@@ -50,9 +50,21 @@ class Gameboard{
 
                 ship.hit();
                 this.hits--;
-                console.log(this.hits,ship.isSunk())
+
+                if(this.hits==0){
+                    return 'end'
+                }
+
+                else if(ship.isSunk()) return 'sunk'
+                else{return 'hit'}
+                //console.log(this.hits,ship.isSunk())
             }
-        }}
+            else{
+                this.missed.push(xy);
+                return 'missed'
+            }
+        }
+    }
 }
 
 class Player{

@@ -5,10 +5,12 @@
 .ship{
     background-color: blue;
 }
-.ship-hit{
-    background-color: red ;
+.missed-hit{
+    background-color: gray;
 }
-
+.ship-hit{
+    background-color: red;
+}
 
 .grid{
     height: 400px;
@@ -17,7 +19,7 @@
     flex-wrap: wrap;
 }
 
-body{
+.grids-container{
     display: flex;
     justify-content: space-evenly;
     align-items: center;

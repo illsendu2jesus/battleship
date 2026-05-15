@@ -5,7 +5,7 @@ let players = {};
 
 
 function renderGrid(sketch,player){
-    let body = document.querySelector('body');
+    let body = document.querySelector('.grids-container');
     let grid = document.createElement('div');
     grid.classList.add('grid');
     grid.id = player;
@@ -35,12 +35,31 @@ function handleclick(e,sym){
     //console.log(e.target,sym)
     if(sym!=currentPlayer){
         let ship = e.target.classList[0];
-        if(ship=='ship'){
-            e.target.classList.add('ship-hit');
-            players[sym].receiveAttack(e.target.id)
-            //we need ti handle cases for when the player clicks an already hit square
+        let hit = e.target.classList[1];
+        //console.log(!hit);
+        if(!hit){
+            if(ship=='ship')e.target.classList.add('ship-hit');
+            else e.target.classList.add('missed-hit');
+            let result = players[sym].receiveAttack(e.target.id)
+            handleMSG(result);
             currentPlayer = sym;
         }
+    }
+}
+
+function handleMSG(msg){
+    let holder = document.querySelector('.msg');
+    if(msg=='end'){
+        holder.textContent = `${currentPlayer} player WINS !`;
+    }
+    else if(msg=='sunk'){
+        holder.textContent = `${currentPlayer} palyer successfully sank an enemy ship`;
+    }
+    else if(msg=='hit'){
+        holder.textContent = `${currentPlayer} player hit an enemy ship`;
+    }
+    else{
+        holder.textContent = `${currentPlayer} player'shot went into water`;
     }
 }
 
