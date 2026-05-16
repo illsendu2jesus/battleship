@@ -102,9 +102,8 @@ function createRandomShips(row,len){
 
 }
 
-createGrid('first')
-
-createGrid('second')
+//createGrid('first')
+//createGrid('second')
 
 function calculateShipProportions(row,width){
     let start = `${row}${0}`;
@@ -113,6 +112,79 @@ function calculateShipProportions(row,width){
     return [start,end];
 }
 
+function placeShips(){
+    let shipsContainer = document.createElement('div');
+    shipsContainer.classList.add('shipsContainer');
+    let lengths = [2,2,3,4,5];
+    for(let length of lengths){
 
-//next step store the players in some staorage so that we can access the ship properties
-//ds would look liek this:dict={x:player1;y:player2}
+        let ship = createShip(length);
+        shipsContainer.appendChild(ship);
+
+    }
+
+    let body = document.querySelector('body');
+    body.appendChild(shipsContainer);
+    
+}
+
+function createShip(length){
+    let sq = 40;
+    let ship = document.createElement('div');
+
+    for(let i =0;i<length;i++){
+        let square = document.createElement('div');
+        square.classList.add('ship-part')
+            square.style.width = sq+"px";
+            square.style.height = sq+"px";
+            square.style.border = "0.3px solid black";
+
+            ship.appendChild(square);
+    }
+
+    ship.style.marginBottom = '20px';
+    ship.setAttribute('draggable',true);
+    
+
+    return ship;
+}
+
+placeShips()
+createCanvasToPlaceShips();
+
+function createCanvasToPlaceShips(){
+    let canvas = document.createElement('div');
+    canvas.classList.add('canvas');
+
+    let height = 10;
+    let sq = 40;
+
+    for(let r = 0;r<height;r++){
+        for(let c = 0;c<height;c++){
+            let square = document.createElement('div');
+            square.style.width = sq+"px";
+            square.style.height = sq+"px";
+            square.style.border = "0.3px solid black";
+            square.id = `${r}${c}`;
+            canvas.appendChild(square);
+        }
+    }
+    
+
+    
+    let body = document.querySelector('body');
+    body.appendChild(canvas);
+
+    canvas.addEventListener('dragover',(e)=>{
+        e.preventDefault()
+        //console.log(e.target)
+    });
+
+    canvas.addEventListener("drop", (e) => {
+         e.preventDefault();
+        console.log(e)
+});
+
+    
+}
+

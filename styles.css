@@ -12,7 +12,7 @@
     background-color: red;
 }
 
-.grid{
+.grid,.canvas{
     height: 400px;
     width:400px;
     display: flex;
@@ -23,4 +23,14 @@
     display: flex;
     justify-content: space-evenly;
     align-items: center;
+}
+
+.shipsContainer{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.ship-part{
+    display: inline-block;
 }
