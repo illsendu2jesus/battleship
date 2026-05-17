@@ -128,6 +128,8 @@ function placeShips(){
     
 }
 
+let shipToBeDragged;
+
 function createShip(length){
     let sq = 40;
     let ship = document.createElement('div');
@@ -144,6 +146,11 @@ function createShip(length){
 
     ship.style.marginBottom = '20px';
     ship.setAttribute('draggable',true);
+    ship.setAttribute('id',length)
+
+    ship.addEventListener('drag',(e)=>{
+        shipToBeDragged = e.target.id;
+    })
     
 
     return ship;
@@ -181,10 +188,37 @@ function createCanvasToPlaceShips(){
     });
 
     canvas.addEventListener("drop", (e) => {
-         e.preventDefault();
-        console.log(e)
+        e.preventDefault();
+
+        dropShipOnBoard(Number(e.target.id))
+        
 });
 
     
+}
+
+function dropShipOnBoard(lastSquare){
+
+    let firstSquare = lastSquare - Number(shipToBeDragged)+1;
+    //console.log(firstSquare,lastSquare)
+    if(Math.trunc(firstSquare/10)!=Math.trunc(lastSquare/10) || firstSquare<0){
+
+    }
+    else{
+    
+    for(let square = firstSquare;square<lastSquare+1;square++){
+        let id = square  < 10 ? `0${square}` : `${square}`;
+        //console.log(square,lastSquare,shipToBeDragged);
+        let target = document.getElementById(id);
+        //console.log(target,id)
+        let isShip = target.classList[0];
+        
+        if(!isShip){
+            target.classList.add('ship');
+        }
+
+    }
+}
+
 }
 
