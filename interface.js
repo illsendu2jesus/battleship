@@ -112,21 +112,7 @@ function calculateShipProportions(row,width){
     return [start,end];
 }
 
-function placeShips(){
-    let shipsContainer = document.createElement('div');
-    shipsContainer.classList.add('shipsContainer');
-    let lengths = [2,2,3,4,5];
-    for(let length of lengths){
 
-        let ship = createShip(length);
-        shipsContainer.appendChild(ship);
-
-    }
-
-    let body = document.querySelector('body');
-    body.appendChild(shipsContainer);
-    
-}
 
 
 

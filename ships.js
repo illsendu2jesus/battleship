@@ -25,6 +25,22 @@ function createShip(length){
     return ship;
 }
 
+function placeShips(){
+    let shipsContainer = document.createElement('div');
+    shipsContainer.classList.add('shipsContainer');
+    let lengths = [2,2,3,4,5];
+    for(let length of lengths){
+
+        let ship = createShip(length);
+        shipsContainer.appendChild(ship);
+
+    }
+
+    let body = document.querySelector('body');
+    body.appendChild(shipsContainer);
+    
+}
+
 placeShips()
 createCanvasToPlaceShips();
 
@@ -92,3 +108,8 @@ function dropShipOnBoard(lastSquare){
 }
 
 }
+
+
+
+//todo:add a layer in your js code so that the classses only handle one job and not also returning msg output
+//find a way to export players so that you could record ships positions after dragging and dropping
