@@ -1,4 +1,10 @@
+import { players } from "./interface";
+import { Gameboard } from "./game";
+
 let shipToBeDragged;
+
+let player = new Gameboard();
+players['first'] = player;
 
 function createShip(length){
     let sq = 40;
@@ -106,6 +112,8 @@ function dropShipOnBoard(lastSquare){
         let parent = shipToBeDragged.parentNode;
         parent.removeChild(shipToBeDragged);
 }
+    players['first'].recordShipCoords(shipToBeDragged.id,firstSquare.toString(),lastSquare.toString())
+
 
 }
 

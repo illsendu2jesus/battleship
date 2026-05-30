@@ -40,7 +40,7 @@ function handleclick(e,sym){
         if(!hit){
             if(ship=='ship')e.target.classList.add('ship-hit');
             else e.target.classList.add('missed-hit');
-            let result = players[sym].receiveAttack(e.target.id)
+            let result = players[sym].receiveAttack(e.target.id);
             handleMSG(result);
             currentPlayer = sym;
         }
@@ -113,6 +113,6 @@ function calculateShipProportions(row,width){
 }
 
 
-
+export {players};
 
 
