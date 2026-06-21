@@ -1,5 +1,5 @@
-import { players } from "./interface";
-import { Gameboard } from "./game";
+import { players } from "./interface.js";
+import { Gameboard } from "./game.js";
 
 let shipToBeDragged;
 
@@ -121,3 +121,32 @@ function dropShipOnBoard(lastSquare){
 
 //todo:add a layer in your js code so that the classses only handle one job and not also returning msg output
 //find a way to export players so that you could record ships positions after dragging and dropping
+
+function createButtons(){
+    let clearButt = document.createElement('button');
+    let saveButt = document.createElement('button');
+
+    clearButt.textContent = 'clear';
+    saveButt.textContent = 'save';
+
+    clearButt.addEventListener('click',()=>{
+        
+        clearBoard()});
+    saveButt.addEventListener('click',()=>{});
+
+    let body = document.querySelector('body');
+
+    body.appendChild(clearButt);
+    body.appendChild(saveButt);
+
+}
+
+function clearBoard(){
+    let body = document.querySelector('body');
+
+    while(body.firstChild){
+        body.removeChild(body.firstChild);
+    }
+}
+
+createButtons()

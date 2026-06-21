@@ -34,3 +34,8 @@
 .ship-part{
     display: inline-block;
 }
+
+button{
+    width:48px;
+    height: 50px;
+}
