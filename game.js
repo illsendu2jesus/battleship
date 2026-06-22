@@ -68,8 +68,9 @@ class Gameboard{
 }
 
 class Player{
-    constructor(){
+    constructor(name){
         this.board = new Gameboard();
+        this.name = name;
     }
 }
 

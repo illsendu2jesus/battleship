@@ -1,10 +1,11 @@
 import { players } from "./interface.js";
-import { Gameboard } from "./game.js";
+import { Player } from "./game.js";
 
 let shipToBeDragged;
 
-let player = new Gameboard();
-players['first'] = player;
+let player = new Player('human');
+let currentPlayerShips = [];
+
 
 function createShip(length){
     let sq = 40;
@@ -24,7 +25,7 @@ function createShip(length){
     ship.setAttribute('draggable',true);
     ship.setAttribute('id',length)
 
-    ship.addEventListener('drag',(e)=>{
+    ship.addEventListener('dragstart',(e)=>{
         shipToBeDragged = e.target;
     })
     
@@ -111,8 +112,12 @@ function dropShipOnBoard(lastSquare){
     }
         let parent = shipToBeDragged.parentNode;
         parent.removeChild(shipToBeDragged);
+
+        currentPlayerShips.push([shipToBeDragged.id,firstSquare.toString(),lastSquare.toString()]);
 }
-    players['first'].recordShipCoords(shipToBeDragged.id,firstSquare.toString(),lastSquare.toString())
+   
+
+   
 
 
 }
@@ -132,7 +137,9 @@ function createButtons(){
     clearButt.addEventListener('click',()=>{
         
         clearBoard()});
-    saveButt.addEventListener('click',()=>{});
+    saveButt.addEventListener('click',()=>{
+        saveShipsPositions()
+    });
 
     let body = document.querySelector('body');
 
@@ -149,4 +156,14 @@ function clearBoard(){
     }
 }
 
-createButtons()
+function saveShipsPositions(){
+    //console.log(currentPlayerShips);
+    for(let ship of currentPlayerShips){
+        let l = ship[0] , r =ship[1], c = ship[2];
+        player.board.recordShipCoords(Number(l),r,c);
+        console.log(player.board.coordinates,player.board.hits);
+    }
+    
+}
+
+createButtons();
