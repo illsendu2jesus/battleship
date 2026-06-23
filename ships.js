@@ -1,4 +1,4 @@
-import { players } from "./interface.js";
+
 import { Player } from "./game.js";
 
 let shipToBeDragged;
@@ -48,8 +48,6 @@ function placeShips(){
     
 }
 
-placeShips()
-createCanvasToPlaceShips();
 
 function createCanvasToPlaceShips(){
     let canvas = document.createElement('div');
@@ -113,19 +111,12 @@ function dropShipOnBoard(lastSquare){
         let parent = shipToBeDragged.parentNode;
         parent.removeChild(shipToBeDragged);
 
-        currentPlayerShips.push([shipToBeDragged.id,firstSquare.toString(),lastSquare.toString()]);
+        currentPlayerShips.push([Number(shipToBeDragged.id),firstSquare.toString(),lastSquare.toString()]);
 }
-   
-
-   
 
 
 }
 
-
-
-//todo:add a layer in your js code so that the classses only handle one job and not also returning msg output
-//find a way to export players so that you could record ships positions after dragging and dropping
 
 function createButtons(){
     let clearButt = document.createElement('button');
@@ -154,16 +145,32 @@ function clearBoard(){
     while(body.firstChild){
         body.removeChild(body.firstChild);
     }
+
+    reinitiatePage();
 }
 
 function saveShipsPositions(){
     //console.log(currentPlayerShips);
     for(let ship of currentPlayerShips){
         let l = ship[0] , r =ship[1], c = ship[2];
-        player.board.recordShipCoords(Number(l),r,c);
+        player.board.recordShipCoords(l,r,c);
         console.log(player.board.coordinates,player.board.hits);
     }
     
 }
 
-createButtons();
+function reinitiatePage(){
+    initiatePage();
+    currentPlayerShips = [];
+}
+
+function initiatePage(){
+    placeShips()
+    createCanvasToPlaceShips();
+    createButtons();
+}
+
+
+initiatePage()
+
+//for now this file is functionally complete,i might in the future add vertical positiong for ships and some css and code review
