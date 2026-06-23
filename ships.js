@@ -140,12 +140,7 @@ function createButtons(){
 }
 
 function clearBoard(){
-    let body = document.querySelector('body');
-
-    while(body.firstChild){
-        body.removeChild(body.firstChild);
-    }
-
+    clearPage();
     reinitiatePage();
 }
 
@@ -162,6 +157,14 @@ function saveShipsPositions(){
 function reinitiatePage(){
     initiatePage();
     currentPlayerShips = [];
+}
+
+function clearPage(){
+    let body = document.querySelector('body');
+
+    while(body.firstChild){
+        body.removeChild(body.firstChild);
+    }
 }
 
 function initiatePage(){
