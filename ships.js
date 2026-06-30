@@ -6,8 +6,10 @@ let shipToBeDragged;
 let player = new Player('human');
 let currentPlayerShips = [];
 
+const grid = Array.from({ length: 10 }, () => Array(10).fill(','));
 
-function createShip(length){
+
+function createShip(length,index){
     let sq = 40;
     let ship = document.createElement('div');
 
@@ -23,12 +25,15 @@ function createShip(length){
 
     ship.style.marginBottom = '20px';
     ship.setAttribute('draggable',true);
-    ship.setAttribute('id',length)
+    ship.id = `ship-${index}`;
+    ship.dataset.length = length;
 
     ship.addEventListener('dragstart',(e)=>{
-        shipToBeDragged = e.target;
+        shipToBeDragged = e.currentTarget;
     })
-    
+    ship.addEventListener('dragend', () => {
+    shipToBeDragged = null;
+});
     return ship;
 }
 
@@ -36,13 +41,10 @@ function placeShips(){
     let shipsContainer = document.createElement('div');
     shipsContainer.classList.add('shipsContainer');
     let lengths = [2,2,3,4,5];
-    for(let length of lengths){
-
-        let ship = createShip(length);
-        shipsContainer.appendChild(ship);
-
-    }
-
+    for (let i = 0; i < lengths.length; i++) {
+    let ship = createShip(lengths[i], i);
+    shipsContainer.appendChild(ship);
+}
     let body = document.querySelector('body');
     body.appendChild(shipsContainer);
     
@@ -80,38 +82,73 @@ function createCanvasToPlaceShips(){
     canvas.addEventListener("drop", (e) => {
         e.preventDefault();
 
-        dropShipOnBoard(Number(e.target.id))
+         const square = e.target.closest("div[id]");
+        if (!square) return;
+
+        if (!shipToBeDragged) return;
+
+        dropShipOnBoard(Number(square.id))
         
 });
 
     
 }
 
+function checkSurrounding(square,lastSquare){
+    let firstRw = Math.max(0,Math.trunc(square/10)-1);
+    let lastRw = Math.min(Math.trunc(square/10)+1,9) + 1;
+    let rigth = Math.max(0, (square % 10) - 1);  ;
+    let left = Math.min(9, (lastSquare % 10) + 1);
+
+    for(let r = firstRw;r<lastRw;r++){
+        for(let c = rigth;c<=left;c++){
+            let sq = grid[r][c];
+            if(sq=='ship'){
+                return false
+            }
+        }
+    }
+    return true
+}
+
+//morgen:make an array of board and check against it for hips instead of doing it by querying from dom
+//also the dragging probelm and solution proposed by gpt
 function dropShipOnBoard(lastSquare){
 
-    let firstSquare = lastSquare - Number(shipToBeDragged.id)+1;
+    let firstSquare = lastSquare - Number(Number(shipToBeDragged.dataset.length))+1;
     //console.log(shipToBeDragged.parent)
     if(Math.trunc(firstSquare/10)!=Math.trunc(lastSquare/10) || firstSquare<0){
 
     }
+    else if(!checkSurrounding(firstSquare,lastSquare)){
+
+    }
     else{
+
+    let row  = grid[Math.trunc(firstSquare/10)];
     
     for(let square = firstSquare;square<lastSquare+1;square++){
+        row[square%10] = 'ship';
+        //console.log(grid);
         let id = square  < 10 ? `0${square}` : `${square}`;
         //console.log(square,lastSquare,shipToBeDragged);
         let target = document.getElementById(id);
+        target.classList.add('ship');
         //console.log(target,id)
-        let isShip = target.classList[0];
+        /*let isShip = target.classList[0];
         
         if(!isShip){
             target.classList.add('ship');
-        }
+        }*/
 
     }
         let parent = shipToBeDragged.parentNode;
         parent.removeChild(shipToBeDragged);
 
-        currentPlayerShips.push([Number(shipToBeDragged.id),firstSquare.toString(),lastSquare.toString()]);
+        
+
+        currentPlayerShips.push([Number(Number(shipToBeDragged.dataset.length)),firstSquare.toString(),lastSquare.toString()]);
+        
 }
 
 
@@ -140,6 +177,11 @@ function createButtons(){
 }
 
 function clearBoard(){
+    for (let r = 0; r < 10; r++) {
+    for (let c = 0; c < 10; c++) {
+        grid[r][c] = ',';
+    }
+}
     clearPage();
     reinitiatePage();
 }
