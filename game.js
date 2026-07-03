@@ -71,6 +71,11 @@ class Player{
     constructor(name){
         this.board = new Gameboard();
         this.name = name;
+        this.grid;
+    }
+
+    setGrid(grid){
+        this.grid = grid;
     }
 }
 

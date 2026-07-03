@@ -3,7 +3,9 @@ import { Player } from "./game.js";
 
 let shipToBeDragged;
 
-let player = new Player('human');
+let player;
+let currentPlayer = 'first';
+
 let currentPlayerShips = [];
 
 const grid = Array.from({ length: 10 }, () => Array(10).fill(','));
@@ -151,7 +153,6 @@ function dropShipOnBoard(lastSquare){
         
 }
 
-
 }
 
 
@@ -161,6 +162,7 @@ function createButtons(){
 
     clearButt.textContent = 'clear';
     saveButt.textContent = 'save';
+    saveButt.classList.add('saveButt')
 
     clearButt.addEventListener('click',()=>{
         
@@ -177,13 +179,16 @@ function createButtons(){
 }
 
 function clearBoard(){
-    for (let r = 0; r < 10; r++) {
+    clearPage();
+    reinitiatePage();
+}
+
+function clearGrid(){
+     for (let r = 0; r < 10; r++) {
     for (let c = 0; c < 10; c++) {
         grid[r][c] = ',';
     }
 }
-    clearPage();
-    reinitiatePage();
 }
 
 function saveShipsPositions(){
@@ -194,11 +199,13 @@ function saveShipsPositions(){
         console.log(player.board.coordinates,player.board.hits);
     }
     
+    player.setGrid(grid);
+    console.log('first');
 }
 
 function reinitiatePage(){
     initiatePage();
-    currentPlayerShips = [];
+    
 }
 
 function clearPage(){
@@ -209,13 +216,23 @@ function clearPage(){
     }
 }
 
-function initiatePage(){
+function initiatePage(name){
+    console.log(grid,currentPlayerShips)
+
+    currentPlayerShips = [];
+    clearGrid();
+
+    player = new Player(name);
+    
     placeShips()
     createCanvasToPlaceShips();
     createButtons();
 }
 
 
-initiatePage()
+
+//initiatePage(currentPlayer);
+export {initiatePage,clearPage};
+//initiatePage(name)
 
 //for now this file is functionally complete,i might in the future add vertical positiong for ships and some css and code review
