@@ -1,11 +1,13 @@
 import { Ship,Gameboard,Player } from "./game.js";
+import {players} from "./ships.js"
+
 
 let currentPlayer = 'first';
-let players = {};
 
 
 function renderGrid(sketch,player){
-    let body = document.querySelector('.grids-container');
+    let body = document.querySelector('body');
+    console.log(body,sketch)
     let grid = document.createElement('div');
     grid.classList.add('grid');
     grid.id = player;
@@ -113,6 +115,5 @@ function calculateShipProportions(row,width){
 }
 
 
-export {players};
-
+export {renderGrid}
 

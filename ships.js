@@ -4,6 +4,7 @@ import { Player } from "./game.js";
 let shipToBeDragged;
 
 let player;
+let players = [];
 let currentPlayer = 'first';
 
 let currentPlayerShips = [];
@@ -148,7 +149,7 @@ function dropShipOnBoard(lastSquare){
         parent.removeChild(shipToBeDragged);
 
         
-
+        console.log(grid)
         currentPlayerShips.push([Number(Number(shipToBeDragged.dataset.length)),firstSquare.toString(),lastSquare.toString()]);
         
 }
@@ -167,9 +168,9 @@ function createButtons(){
     clearButt.addEventListener('click',()=>{
         
         clearBoard()});
-    saveButt.addEventListener('click',()=>{
+    /*saveButt.addEventListener('click',()=>{
         saveShipsPositions()
-    });
+    });*/
 
     let body = document.querySelector('body');
 
@@ -192,15 +193,17 @@ function clearGrid(){
 }
 
 function saveShipsPositions(){
-    //console.log(currentPlayerShips);
+    //console.log(grid,'second');
     for(let ship of currentPlayerShips){
         let l = ship[0] , r =ship[1], c = ship[2];
         player.board.recordShipCoords(l,r,c);
-        console.log(player.board.coordinates,player.board.hits);
+        //console.log(player.board.coordinates,player.board.hits);
     }
     
-    player.setGrid(grid);
-    console.log('first');
+    player.setGrid(grid.map(row => [...row]));
+    players.push(player);
+    //console.log(player.grid)
+   
 }
 
 function reinitiatePage(){
@@ -217,12 +220,13 @@ function clearPage(){
 }
 
 function initiatePage(name){
-    console.log(grid,currentPlayerShips)
 
     currentPlayerShips = [];
     clearGrid();
-
+    console.log(grid,'here');
+    player = null;
     player = new Player(name);
+    console.log(players)
     
     placeShips()
     createCanvasToPlaceShips();
@@ -232,7 +236,7 @@ function initiatePage(name){
 
 
 //initiatePage(currentPlayer);
-export {initiatePage,clearPage};
+export {initiatePage,clearPage,players,saveShipsPositions};
 //initiatePage(name)
 
 //for now this file is functionally complete,i might in the future add vertical positiong for ships and some css and code review

@@ -1,12 +1,16 @@
-import { initiatePage,clearPage } from "./ships.js";
+import { renderGrid } from "./interface.js";
+import { initiatePage,clearPage,players, saveShipsPositions } from "./ships.js";
+
 
 
 function setupFirstPlayer() {
     clearPage();
     initiatePage('first');
-
-    document.querySelector('.saveButt')
-        .addEventListener('click', setupSecondPlayer);
+    console.log('first')
+    document.querySelector('.saveButt').addEventListener('click',()=>{
+            saveShipsPositions(); 
+            setupSecondPlayer()
+        });
 }
 
 function setupSecondPlayer() {
@@ -14,12 +18,15 @@ function setupSecondPlayer() {
     initiatePage('second');
 
     document.querySelector('.saveButt')
-        .addEventListener('click', startGame);
+        .addEventListener('click',()=>{ 
+            saveShipsPositions();
+            startGame()});
 }
 
 function startGame() {
     clearPage();
-    console.log("Game starts");
+    renderGrid(players[0].grid,players[0].name);
+    renderGrid(players[1].grid,players[1].name);
 }
 
 function addModeButtons() {
