@@ -4,10 +4,17 @@ import {players} from "./ships.js"
 
 let currentPlayer = 'first';
 
+function addGridsContainer(){
+    let container = document.createElement('div');
+    container.classList.add('grids-container');
+
+    let body = document.querySelector('body');
+    body.appendChild(container);
+}
 
 function renderGrid(sketch,player){
-    let body = document.querySelector('body');
-    console.log(body,sketch)
+    //let body = document.querySelector('body');
+    //console.log(body,sketch)
     let grid = document.createElement('div');
     grid.classList.add('grid');
     grid.id = player;
@@ -23,30 +30,37 @@ function renderGrid(sketch,player){
             square.style.border = "0.3px solid black";
             let cls = sketch[r][c];
             //console.log(cls)
-            square.classList.add(cls); // here we wanna satrt creatinf ships
+            square.classList.add(cls); 
             square.id = `${r}${c}`;
             grid.appendChild(square);
         }
     }
     //grid.addEventListener('click',)
-    body.appendChild(grid);
+    let container = document.querySelector('.grids-container')
+    container.appendChild(grid);
     grid.addEventListener('click',(e)=>{handleclick(e,grid.id)})
 }
 
 function handleclick(e,sym){
-    //console.log(e.target,sym)
+    //console.log(e.target.id)
     if(sym!=currentPlayer){
         let ship = e.target.classList[0];
         let hit = e.target.classList[1];
         //console.log(!hit);
-        if(!hit){
+        if(!hit){ 
             if(ship=='ship')e.target.classList.add('ship-hit');
             else e.target.classList.add('missed-hit');
-            let result = players[sym].receiveAttack(e.target.id);
-            handleMSG(result);
+            let targetedSquare = e.target.id;
+            let result = findTargetedPlayer().receiveAttack(targetedSquare)
+            //handleMSG(result);
             currentPlayer = sym;
         }
     }
+}
+
+function findTargetedPlayer(){
+    if(currentPlayer=='first')return players[0].board;
+    return players[1].board
 }
 
 function handleMSG(msg){
@@ -115,5 +129,5 @@ function calculateShipProportions(row,width){
 }
 
 
-export {renderGrid}
+export {renderGrid,addGridsContainer}
 

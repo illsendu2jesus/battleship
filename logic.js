@@ -1,4 +1,4 @@
-import { renderGrid } from "./interface.js";
+import { renderGrid,addGridsContainer } from "./interface.js";
 import { initiatePage,clearPage,players, saveShipsPositions } from "./ships.js";
 
 
@@ -6,7 +6,7 @@ import { initiatePage,clearPage,players, saveShipsPositions } from "./ships.js";
 function setupFirstPlayer() {
     clearPage();
     initiatePage('first');
-    console.log('first')
+    
     document.querySelector('.saveButt').addEventListener('click',()=>{
             saveShipsPositions(); 
             setupSecondPlayer()
@@ -25,6 +25,8 @@ function setupSecondPlayer() {
 
 function startGame() {
     clearPage();
+    //console.log(players[0].name,players[1].name)
+    addGridsContainer()
     renderGrid(players[0].grid,players[0].name);
     renderGrid(players[1].grid,players[1].name);
 }

@@ -38,13 +38,13 @@ class Gameboard{
     receiveAttack(xy){
 
         //let row,col = pairOfCords.split(',');
-        //console.log(row,col,this.coordinates)
+        console.log(xy)
 
         for(let [ship,coords] of this.coordinates){
 
             let {start,end} = coords;
 
-            console.log(this.hits)
+            //console.log(this.hits)
 
             if((xy==start) || (xy==end) || (xy>start&&xy<end)){
 
