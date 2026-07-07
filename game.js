@@ -23,7 +23,7 @@ class Gameboard{
         this.coordinates = new Map();
         this.missed = [];
         this.hits = 0;
-
+        this.recentShipHit;
     }
 
     recordShipCoords(length,start,end){
@@ -38,30 +38,23 @@ class Gameboard{
     receiveAttack(xy){
 
         //let row,col = pairOfCords.split(',');
-        console.log(xy)
+        this.recentShipHit = false;
 
         for(let [ship,coords] of this.coordinates){
 
             let {start,end} = coords;
-
-            //console.log(this.hits)
 
             if((xy==start) || (xy==end) || (xy>start&&xy<end)){
 
                 ship.hit();
                 this.hits--;
 
-                if(this.hits==0){
-                    return 'end'
-                }
+                if(ship.isSunk()) this.recentShipHit = true;
 
-                else if(ship.isSunk()) return 'sunk'
-                else{return 'hit'}
-                //console.log(this.hits,ship.isSunk())
             }
             else{
                 this.missed.push(xy);
-                return 'missed'
+                
             }
         }
     }

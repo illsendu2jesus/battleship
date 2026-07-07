@@ -3,13 +3,18 @@ import {players} from "./ships.js"
 
 
 let currentPlayer = 'first';
+let game = true;
 
 function addGridsContainer(){
     let container = document.createElement('div');
     container.classList.add('grids-container');
 
+    let msg = document.createElement('p');
+    msg.classList.add('msg');
+
     let body = document.querySelector('body');
     body.appendChild(container);
+    body.appendChild(msg)
 }
 
 function renderGrid(sketch,player){
@@ -30,7 +35,7 @@ function renderGrid(sketch,player){
             square.style.border = "0.3px solid black";
             let cls = sketch[r][c];
             //console.log(cls)
-            square.classList.add(cls); 
+            square.classList.add(cls[0]); // ensure we add a letter marking a ship 
             square.id = `${r}${c}`;
             grid.appendChild(square);
         }
@@ -38,7 +43,7 @@ function renderGrid(sketch,player){
     //grid.addEventListener('click',)
     let container = document.querySelector('.grids-container')
     container.appendChild(grid);
-    grid.addEventListener('click',(e)=>{handleclick(e,grid.id)})
+    grid.addEventListener('click',(e)=>{if(game)handleclick(e,grid.id)})
 }
 
 function handleclick(e,sym){
@@ -48,19 +53,27 @@ function handleclick(e,sym){
         let hit = e.target.classList[1];
         //console.log(!hit);
         if(!hit){ 
-            if(ship=='ship')e.target.classList.add('ship-hit');
-            else e.target.classList.add('missed-hit');
+
+            let successfullHit;
+            if(ship=='s'){e.target.classList.add('ship-hit');
+                successfullHit = true;
+            }
+            else{ e.target.classList.add('missed-hit');
+                successfullHit = false;
+            }
+
             let targetedSquare = e.target.id;
-            let result = findTargetedPlayer().receiveAttack(targetedSquare)
-            //handleMSG(result);
+            findTargetedPlayer().receiveAttack(targetedSquare)
+            displayCurrentGameState(successfullHit);
+
             currentPlayer = sym;
         }
     }
 }
 
 function findTargetedPlayer(){
-    if(currentPlayer=='first')return players[0].board;
-    return players[1].board
+    if(currentPlayer=='first')return players[1].board;
+    return players[0].board
 }
 
 function handleMSG(msg){
@@ -77,6 +90,27 @@ function handleMSG(msg){
     else{
         holder.textContent = `${currentPlayer} player'shot went into water`;
     }
+}
+
+function displayCurrentGameState(hit){
+
+    let holder = document.querySelector('.msg');
+    console.log(holder)
+
+    if(findTargetedPlayer().hits==0){
+        holder.textContent = `${currentPlayer} player WINS !`;
+        game = false;
+    }
+    else if(findTargetedPlayer().recentShipHit==true){
+        holder.textContent = `${currentPlayer} palyer successfully sank an enemy ship`;
+    }
+    else if(hit){
+        holder.textContent = `${currentPlayer} player hit an enemy ship`;
+    }
+    else{
+        holder.textContent = `${currentPlayer} player'shot went into water`;
+    }
+
 }
 
 function placeShipAtRandomLocation(side,location){
