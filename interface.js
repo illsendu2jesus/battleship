@@ -1,12 +1,13 @@
-import { Ship,Gameboard,Player } from "./game.js";
+import { Ship,Gameboard,Player } from "./classes.js";
 import {players} from "./ships.js"
 //import { addModeButtons } from "./logic.js";
 
 
 let currentPlayer = 'first';
-let game = true;
+let game;
 
-function addGridsContainer(){
+function addGridsContainer(){ 
+    game= true;
     let container = document.createElement('div');
     container.classList.add('grids-container');
 
@@ -106,7 +107,7 @@ function handleMSG(msg){
 function displayCurrentGameState(hit){
 
     let holder = document.querySelector('.msg');
-    console.log(holder)
+    console.log(findTargetedPlayer().hits)
 
     if(findTargetedPlayer().hits==0){
         holder.textContent = `${currentPlayer} player WINS !`;

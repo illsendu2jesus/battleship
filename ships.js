@@ -1,5 +1,5 @@
 
-import { Player } from "./game.js";
+import { Player } from "./classes.js";
 
 let shipToBeDragged;
 
