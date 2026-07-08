@@ -1,4 +1,4 @@
-import { renderGrid,addGridsContainer } from "./interface.js";
+import { renderGrid,addGridsContainer,createReturnButton } from "./interface.js";
 import { initiatePage,clearPage,players, saveShipsPositions } from "./ships.js";
 
 
@@ -8,8 +8,8 @@ function setupFirstPlayer() {
     initiatePage('first');
     
     document.querySelector('.saveButt').addEventListener('click',()=>{
-            saveShipsPositions(); 
-            setupSecondPlayer()
+            if(saveShipsPositions()){setupSecondPlayer()}
+            
         });
 }
 
@@ -19,8 +19,8 @@ function setupSecondPlayer() {
 
     document.querySelector('.saveButt')
         .addEventListener('click',()=>{ 
-            saveShipsPositions();
-            startGame()});
+            if(saveShipsPositions()){startGame()}
+        });
 }
 
 function startGame() {
@@ -29,9 +29,13 @@ function startGame() {
     addGridsContainer()
     renderGrid(players[0].grid,players[0].name);
     renderGrid(players[1].grid,players[1].name);
+    createReturnButton(addModeButtons);
+
 }
 
 function addModeButtons() {
+
+    clearPage()
     let twoPlayers = document.createElement('button');
     twoPlayers.textContent = '2VS2';
 
@@ -52,3 +56,5 @@ function addModeButtons() {
 }
 
 addModeButtons();
+
+//export {addModeButtons};

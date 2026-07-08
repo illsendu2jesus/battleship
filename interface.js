@@ -1,5 +1,6 @@
 import { Ship,Gameboard,Player } from "./game.js";
 import {players} from "./ships.js"
+//import { addModeButtons } from "./logic.js";
 
 
 let currentPlayer = 'first';
@@ -14,7 +15,17 @@ function addGridsContainer(){
 
     let body = document.querySelector('body');
     body.appendChild(container);
-    body.appendChild(msg)
+    body.appendChild(msg);
+
+}
+
+function createReturnButton(func){
+    let body = document.querySelector('body');
+    let returnButton = document.createElement('button');
+    returnButton.textContent = 'back to menu';
+    returnButton.addEventListener('click',func);
+
+    body.appendChild(returnButton)
 }
 
 function renderGrid(sketch,player){
@@ -163,5 +174,5 @@ function calculateShipProportions(row,width){
 }
 
 
-export {renderGrid,addGridsContainer}
+export {renderGrid,addGridsContainer,createReturnButton}
 

@@ -194,6 +194,7 @@ function clearGrid(){
 
 function saveShipsPositions(){
     //console.log(grid,'second');
+    if(currentPlayerShips.length==0)return false
     for(let ship of currentPlayerShips){
         let l = ship[0] , r =ship[1], c = ship[2];
         player.board.recordShipCoords(l,r,c);
@@ -203,6 +204,7 @@ function saveShipsPositions(){
     player.setGrid(grid.map(row => [...row]));
     players.push(player);
     //console.log(player.grid)
+    return true
    
 }
 
