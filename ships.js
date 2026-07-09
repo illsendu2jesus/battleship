@@ -5,7 +5,7 @@ let shipToBeDragged;
 
 let player;
 let players = [];
-let currentPlayer = 'first';
+//let currentPlayer = 'first';
 
 let currentPlayerShips = [];
 
@@ -149,7 +149,7 @@ function dropShipOnBoard(lastSquare){
         parent.removeChild(shipToBeDragged);
 
         
-        console.log(grid)
+        //console.log(grid)
         currentPlayerShips.push([Number(Number(shipToBeDragged.dataset.length)),firstSquare.toString(),lastSquare.toString()]);
         
 }
@@ -181,7 +181,7 @@ function createButtons(){
 
 function clearBoard(){
     clearPage();
-    reinitiatePage();
+    initiatePage();
 }
 
 function clearGrid(){
@@ -208,10 +208,6 @@ function saveShipsPositions(){
    
 }
 
-function reinitiatePage(){
-    initiatePage();
-    
-}
 
 function clearPage(){
     let body = document.querySelector('body');
@@ -225,10 +221,10 @@ function initiatePage(name){
 
     currentPlayerShips = [];
     clearGrid();
-    console.log(grid,'here');
+    //console.log(grid);
     player = null;
     player = new Player(name);
-    console.log(players)
+    //console.log(players)
     
     placeShips()
     createCanvasToPlaceShips();

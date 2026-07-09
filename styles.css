@@ -17,6 +17,7 @@
     width:400px;
     display: flex;
     flex-wrap: wrap;
+    background-color: white;
 }
 
 .grids-container{

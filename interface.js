@@ -3,11 +3,13 @@ import {players} from "./ships.js"
 //import { addModeButtons } from "./logic.js";
 
 
-let currentPlayer = 'first';
+let currentPlayer;
 let game;
 
 function addGridsContainer(){ 
     game= true;
+    currentPlayer = 'first';
+
     let container = document.createElement('div');
     container.classList.add('grids-container');
 
@@ -24,7 +26,10 @@ function createReturnButton(func){
     let body = document.querySelector('body');
     let returnButton = document.createElement('button');
     returnButton.textContent = 'back to menu';
-    returnButton.addEventListener('click',func);
+    returnButton.addEventListener('click',()=>{
+        players.length = 0;
+        func()
+    });
 
     body.appendChild(returnButton)
 }
