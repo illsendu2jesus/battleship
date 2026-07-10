@@ -1,5 +1,5 @@
 import { renderGrid,addGridsContainer,createReturnButton } from "./interface.js";
-import { initiatePage,clearPage,players, saveShipsPositions } from "./ships.js";
+import { initiatePage,clearPage,players, saveShipsPositions, placeShipsRandomly } from "./ships.js";
 
 
 
@@ -54,7 +54,11 @@ function addModeButtons() {
         initiatePage('first');
 
         document.querySelector('.saveButt')
-            .addEventListener('click', startGame);
+            .addEventListener('click',()=>{
+                saveShipsPositions();
+                placeShipsRandomly();
+                //startGame();
+            });
     });
 
     document.body.append(twoPlayers, onePlayer);

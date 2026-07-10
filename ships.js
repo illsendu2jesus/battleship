@@ -118,7 +118,7 @@ function checkSurrounding(square,lastSquare){
 //also the dragging probelm and solution proposed by gpt
 function dropShipOnBoard(lastSquare){
 
-    let firstSquare = lastSquare - Number(Number(shipToBeDragged.dataset.length))+1;
+    let firstSquare = lastSquare - Number(shipToBeDragged.dataset.length)+1;
     //console.log(shipToBeDragged.parent)
     if(Math.trunc(firstSquare/10)!=Math.trunc(lastSquare/10) || firstSquare<0){
 
@@ -231,10 +231,44 @@ function initiatePage(name){
     createButtons();
 }
 
+function placeShipsRandomly(){
+
+    console.log("random placement started");
+    clearGrid();
+    let sizes = [2,2,3,4,5];
+    let attempts = 0;
+
+    while(sizes.length > 0 &&  attempts < 1000){
+
+        attempts++;
+
+        let start = Math.floor(Math.random() * 100);
+        let size = sizes[0];
+        let end = start + size - 1;
 
 
+        // prevent crossing rows
+        if(Math.trunc(start / 10) != Math.trunc(end / 10)){
+            continue;
+        }
+
+
+        if(checkSurrounding(start,end)){
+
+            let row = grid[Math.trunc(start / 10)];
+
+            for(let col = start; col <= end; col++){
+                row[col % 10] = 'ship';
+            }
+
+            sizes.shift();
+        }
+    }
+
+    console.log(grid,sizes.length);
+}
 //initiatePage(currentPlayer);
-export {initiatePage,clearPage,players,saveShipsPositions};
+export {initiatePage,clearPage,players,saveShipsPositions,placeShipsRandomly};
 //initiatePage(name)
 
 //for now this file is functionally complete,i might in the future add vertical positiong for ships and some css and code review
