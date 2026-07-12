@@ -193,7 +193,7 @@ function clearGrid(){
 }
 
 function saveShipsPositions(){
-    //console.log(grid,'second');
+    console.log(currentPlayerShips);
     if(currentPlayerShips.length==0)return false
     for(let ship of currentPlayerShips){
         let l = ship[0] , r =ship[1], c = ship[2];
@@ -233,7 +233,10 @@ function initiatePage(name){
 
 function placeShipsRandomly(){
 
-    console.log("random placement started");
+    player = new Player('computer');
+
+
+    //console.log("random placement started");
     clearGrid();
     let sizes = [2,2,3,4,5];
     let attempts = 0;
@@ -261,11 +264,16 @@ function placeShipsRandomly(){
                 row[col % 10] = 'ship';
             }
 
+            player.board.recordShipCoords(size,String(start),String(end));
+
             sizes.shift();
         }
     }
 
-    console.log(grid,sizes.length);
+    players.push(player);
+    players[1].setGrid(grid.map(row => [...row]))
+
+    //console.log(grid,sizes.length);
 }
 //initiatePage(currentPlayer);
 export {initiatePage,clearPage,players,saveShipsPositions,placeShipsRandomly};

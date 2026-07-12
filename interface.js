@@ -62,7 +62,6 @@ function renderGrid(sketch,player){
     container.appendChild(grid);
     grid.addEventListener('click',(e)=>{if(game)handleclick(e,grid.id)})
 }
-
 function handleclick(e,sym){
     //console.log(e.target.id)
     if(sym!=currentPlayer){
@@ -85,6 +84,7 @@ function handleclick(e,sym){
 
             currentPlayer = sym;
         }
+        if(currentPlayer=='computer')chooseSquareForComputer();
     }
 }
 
@@ -129,6 +129,22 @@ function displayCurrentGameState(hit){
     }
 
 }
+
+function chooseSquareForComputer(){
+    let randomSquare = Math.floor(Math.random() * 100);
+    let targetSquare = document.querySelector('#first').children[randomSquare];
+
+    console.log(players[1].board.missed)
+
+    if(players[1].board.missed.includes(String(randomSquare))||targetSquare.classList.contains('missed-hit')||targetSquare.classList.contains('ship-hit')){
+        chooseSquareForComputer()
+    }
+
+    setTimeout(() => {
+        targetSquare.click();
+    }, 800); // delay in milliseconds
+}
+
 
 function placeShipAtRandomLocation(side,location){
 

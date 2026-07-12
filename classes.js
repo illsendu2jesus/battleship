@@ -39,6 +39,7 @@ class Gameboard{
 
         //let row,col = pairOfCords.split(',');
         this.recentShipHit = false;
+        this.hit = false;
 
         for(let [ship,coords] of this.coordinates){
 
@@ -48,15 +49,13 @@ class Gameboard{
 
                 ship.hit();
                 this.hits--;
-
+                this.hit = true;
+                console.log('here')
                 if(ship.isSunk()) this.recentShipHit = true;
 
             }
-            else{
-                this.missed.push(xy);
-                
-            }
         }
+        if(!this.hit)this.missed.push(xy)
     }
 }
 

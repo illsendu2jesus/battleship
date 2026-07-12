@@ -57,7 +57,8 @@ function addModeButtons() {
             .addEventListener('click',()=>{
                 saveShipsPositions();
                 placeShipsRandomly();
-                //startGame();
+                console.log(players)
+                startGame();
             });
     });
 
