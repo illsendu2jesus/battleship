@@ -1,31 +1,16 @@
 import { renderGrid,addGridsContainer,createReturnButton } from "./interface.js";
-import { initiatePage,clearPage,players, saveShipsPositions, placeShipsRandomly } from "./ships.js";
+import { initiatePage,clearPage,players} from "./ships.js";
 
-
+let mode;
 
 function setupFirstPlayer() {
     clearPage();
     initiatePage('first');
-    
-    document.querySelector('.saveButt').addEventListener('click',()=>{
-            if(saveShipsPositions()){setupSecondPlayer()}
-            
-        });
-}
-
-function setupSecondPlayer() {
-    clearPage();
-    initiatePage('second');
-
-    document.querySelector('.saveButt')
-        .addEventListener('click',()=>{ 
-            if(saveShipsPositions()){startGame()}
-        });
 }
 
 function startGame() {
     clearPage();
-    //console.log(players[0].name,players[1].name)
+    console.log(players[0].name,players[1].name)
     addGridsContainer()
 
     
@@ -47,24 +32,17 @@ function addModeButtons() {
     let onePlayer = document.createElement('button');
     onePlayer.textContent = 'Play vs Computer';
 
-    twoPlayers.addEventListener('click', setupFirstPlayer);
+    twoPlayers.addEventListener('click',()=> {
+        mode = 'two'
+        setupFirstPlayer()});
 
-    onePlayer.addEventListener('click', () => {
-        clearPage();
-        initiatePage('first');
-
-        document.querySelector('.saveButt')
-            .addEventListener('click',()=>{
-                saveShipsPositions();
-                placeShipsRandomly();
-                console.log(players)
-                startGame();
-            });
-    });
+    onePlayer.addEventListener('click', () =>{
+        mode = 'one';
+        setupFirstPlayer()});
 
     document.body.append(twoPlayers, onePlayer);
 }
 
 addModeButtons();
 
-//export {addModeButtons};
+export {startGame,mode};

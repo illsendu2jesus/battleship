@@ -1,11 +1,11 @@
 
 import { Player } from "./classes.js";
+import { startGame,mode } from "./main.js";
 
 let shipToBeDragged;
 
-let player;
+let player = null;
 let players = [];
-//let currentPlayer = 'first';
 
 let currentPlayerShips = [];
 
@@ -165,12 +165,28 @@ function createButtons(){
     saveButt.textContent = 'save';
     saveButt.classList.add('saveButt')
 
-    clearButt.addEventListener('click',()=>{
-        
-        clearBoard()});
-    /*saveButt.addEventListener('click',()=>{
-        saveShipsPositions()
-    });*/
+    clearButt.addEventListener('click',()=>{clearBoard()});
+    saveButt.addEventListener('click',()=>{
+
+        let result = saveShipsPositions()
+
+        if (!result) return;
+
+if (mode == 'one') {
+    placeShipsRandomly();
+    startGame();
+}
+else {
+    if (players.length === 1) {
+        clearPage();
+        initiatePage('second');
+    }
+    else if (players.length === 2) {
+        clearPage();
+        startGame();
+    }
+}
+    });
 
     let body = document.querySelector('body');
 
@@ -193,8 +209,8 @@ function clearGrid(){
 }
 
 function saveShipsPositions(){
-    console.log(currentPlayerShips);
-    if(currentPlayerShips.length==0)return false
+    
+    if(currentPlayerShips.length!=5){return false}
     for(let ship of currentPlayerShips){
         let l = ship[0] , r =ship[1], c = ship[2];
         player.board.recordShipCoords(l,r,c);
@@ -203,9 +219,8 @@ function saveShipsPositions(){
     
     player.setGrid(grid.map(row => [...row]));
     players.push(player);
-    //console.log(player.grid)
+    player = null;
     return true
-   
 }
 
 
@@ -222,8 +237,8 @@ function initiatePage(name){
     currentPlayerShips = [];
     clearGrid();
     //console.log(grid);
-    player = null;
-    player = new Player(name);
+    
+    if(player==null)player = new Player(name);
     //console.log(players)
     
     placeShips()
@@ -276,7 +291,7 @@ function placeShipsRandomly(){
     //console.log(grid,sizes.length);
 }
 //initiatePage(currentPlayer);
-export {initiatePage,clearPage,players,saveShipsPositions,placeShipsRandomly};
+export {initiatePage,clearPage,players,placeShipsRandomly, mode};
 //initiatePage(name)
 
 //for now this file is functionally complete,i might in the future add vertical positiong for ships and some css and code review
