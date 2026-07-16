@@ -150,7 +150,7 @@ function dropShipOnBoard(lastSquare){
 
         
         //console.log(grid)
-        currentPlayerShips.push([Number(Number(shipToBeDragged.dataset.length)),firstSquare.toString(),lastSquare.toString()]);
+        currentPlayerShips.push([Number(shipToBeDragged.dataset.length),firstSquare,lastSquare]);
         
 }
 
@@ -210,7 +210,7 @@ function clearGrid(){
 
 function saveShipsPositions(){
     
-    if(currentPlayerShips.length<5){return false}
+    if(currentPlayerShips.length!=3){return false}
     for(let ship of currentPlayerShips){
         let l = ship[0] , r =ship[1], c = ship[2];
         player.board.recordShipCoords(l,r,c);

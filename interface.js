@@ -78,7 +78,7 @@ function handleclick(e,sym){
                 successfullHit = false;
             }
 
-            let targetedSquare = e.target.id;
+            let targetedSquare = Number(e.target.id);
             findTargetedPlayer().receiveAttack(targetedSquare)
             displayCurrentGameState(successfullHit);
 

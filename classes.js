@@ -45,14 +45,11 @@ class Gameboard{
 
             let {start,end} = coords;
 
-            if(xy<10)xy = String(xy % 10);
-
-            console.log(xy)
 
             if(xy>=start&&xy<=end){
 
                 ship.hit();
-                console.log('attack received');
+                console.log(xy,end,start);
                 this.hits--;
                 this.hit = true;
                 
