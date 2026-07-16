@@ -1,4 +1,4 @@
-import { Ship,Gameboard,Player } from "./classes.js";
+
 import {players} from "./ships.js"
 //import { addModeButtons } from "./logic.js";
 
@@ -112,7 +112,8 @@ function handleMSG(msg){
 function displayCurrentGameState(hit){
 
     let holder = document.querySelector('.msg');
-    console.log(findTargetedPlayer().hits)
+    //console.log(findTargetedPlayer().hits);
+    //console.log(currentPlayer,findTargetedPlayer())
 
     if(findTargetedPlayer().hits==0){
         holder.textContent = `${currentPlayer} player WINS !`;
@@ -134,7 +135,7 @@ function chooseSquareForComputer(){
     let randomSquare = Math.floor(Math.random() * 100);
     let targetSquare = document.querySelector('#first').children[randomSquare];
 
-    console.log(players[1].board.missed)
+    //console.log(players[1].board.missed)
 
     if(players[1].board.missed.includes(String(randomSquare))||targetSquare.classList.contains('missed-hit')||targetSquare.classList.contains('ship-hit')){
         chooseSquareForComputer()
@@ -166,9 +167,9 @@ function createGrid(symbol){
 
     createRandomShips(grid[2],width);
     let [r,c] = [...calculateShipProportions(2,width)]
-    console.log(r,c)
+    //console.log(r,c)
     player.recordShipCoords(width,r.toString(),c.toString());
-    console.log(player.coordinates)
+    //console.log(player.coordinates)
 
     //createRandomShips(grid[8],5);
 

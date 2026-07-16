@@ -45,12 +45,17 @@ class Gameboard{
 
             let {start,end} = coords;
 
-            if((xy==start) || (xy==end) || (xy>start&&xy<end)){
+            if(xy<10)xy = String(xy % 10);
+
+            console.log(xy)
+
+            if(xy>=start&&xy<=end){
 
                 ship.hit();
+                console.log('attack received');
                 this.hits--;
                 this.hit = true;
-                console.log('here')
+                
                 if(ship.isSunk()) this.recentShipHit = true;
 
             }

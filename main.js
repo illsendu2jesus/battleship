@@ -10,7 +10,7 @@ function setupFirstPlayer() {
 
 function startGame() {
     clearPage();
-    console.log(players[0].name,players[1].name)
+    //console.log(players[0].name,players[1].name)
     addGridsContainer()
 
     
