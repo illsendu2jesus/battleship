@@ -38,6 +38,7 @@ function addModeButtons() {
 
     onePlayer.addEventListener('click', () =>{
         mode = 'one';
+        console.log('first');
         setupFirstPlayer()});
 
     document.body.append(twoPlayers, onePlayer);

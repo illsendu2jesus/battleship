@@ -84,6 +84,7 @@ function handleclick(e,sym){
 
             currentPlayer = sym;
         }
+        //console.log(players,currentPlayer)
         if(currentPlayer=='computer')chooseSquareForComputer();
     }
 }

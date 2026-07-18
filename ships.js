@@ -234,6 +234,8 @@ function clearPage(){
 
 function initiatePage(name){
 
+    console.log(name,player)
+
     currentPlayerShips = [];
     clearGrid();
     //console.log(grid);
@@ -286,7 +288,9 @@ function placeShipsRandomly(){
     }
 
     players.push(player);
-    players[1].setGrid(grid.map(row => [...row]))
+    players[1].setGrid(grid.map(row => [...row]));
+
+    player = null;
 
     //console.log(grid,sizes.length);
 }
