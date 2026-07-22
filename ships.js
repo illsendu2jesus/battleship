@@ -23,6 +23,8 @@ function createShip(length,index){
             square.style.height = sq+"px";
             square.style.border = "0.3px solid black";
 
+            square.style.backgroundColor = "#FFD700"
+
             ship.appendChild(square);
     }
 
@@ -216,7 +218,7 @@ function clearGrid(){
 
 function saveShipsPositions(){
     
-    if(currentPlayerShips.length!=3){return false}
+    if(currentPlayerShips.length!=5){return false}
     for(let ship of currentPlayerShips){
         let l = ship[0] , r =ship[1], c = ship[2];
         player.board.recordShipCoords(l,r,c);
