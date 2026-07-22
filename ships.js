@@ -190,8 +190,14 @@ else {
 
     let body = document.querySelector('body');
 
-    body.appendChild(clearButt);
-    body.appendChild(saveButt);
+    let boardButtons = document.createElement('div');
+    boardButtons.classList.add('board-buttons');
+
+
+    boardButtons.appendChild(clearButt);
+    boardButtons.appendChild(saveButt);
+
+    body.appendChild(boardButtons)
 
 }
 
@@ -281,7 +287,7 @@ function placeShipsRandomly(){
                 row[col % 10] = 'ship';
             }
 
-            player.board.recordShipCoords(size,String(start),String(end));
+            player.board.recordShipCoords(size,start,end);
 
             sizes.shift();
         }
