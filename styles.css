@@ -39,7 +39,7 @@
 }
 
 .board-buttons{
-    flex: 0 0 100%;  /* Takes the entire second row */
+    flex: 0 0 100%;
     display: flex;
     justify-content: center;
     gap: 10px;

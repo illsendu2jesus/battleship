@@ -41,8 +41,7 @@ function createReturnButton(func){
 }
 
 function renderGrid(sketch,player){
-    //let body = document.querySelector('body');
-    //console.log(body,sketch)
+
     let grid = document.createElement('div');
     grid.classList.add('grid');
     grid.id = player;
@@ -103,15 +102,12 @@ function findTargetedPlayer(){
 function displayCurrentGameState(hit){
 
     let holder = document.querySelector('.msg');
-    //console.log(findTargetedPlayer().hits);
-    //console.log(currentPlayer,findTargetedPlayer())
-
     if(findTargetedPlayer().hits==0){
         holder.textContent = `${currentPlayer} player WINS !`;
         game = false;
     }
     else if(findTargetedPlayer().recentShipHit==true){
-        holder.textContent = `${currentPlayer} palyer successfully sank an enemy ship`;
+        holder.textContent = `${currentPlayer} player successfully sank an enemy ship`;
     }
     else if(hit){
         holder.textContent = `${currentPlayer} player hit an enemy ship`;
@@ -122,21 +118,23 @@ function displayCurrentGameState(hit){
 
 }
 
-function chooseSquareForComputer(){
-    let randomSquare = Math.floor(Math.random() * 100);
-    let targetSquare = document.querySelector('#first').children[randomSquare];
+function chooseSquareForComputer() {
+    let randomSquare;
+    let targetSquare;
 
-    //console.log(players[1].board.missed)
-
-    if(players[1].board.missed.includes(String(randomSquare))||targetSquare.classList.contains('missed-hit')||targetSquare.classList.contains('ship-hit')){
-        chooseSquareForComputer()
-    }
+    do {
+        randomSquare = Math.floor(Math.random() * 100);
+        targetSquare = document.querySelector('#first').children[randomSquare];
+    } while (
+        players[1].board.missed.includes(String(randomSquare)) ||
+        targetSquare.classList.contains('missed-hit') ||
+        targetSquare.classList.contains('ship-hit')
+    );
 
     setTimeout(() => {
         targetSquare.click();
-    }, 800); // delay in milliseconds
+    }, 800);
 }
-
 
 
 export {renderGrid,addGridsContainer,createReturnButton}

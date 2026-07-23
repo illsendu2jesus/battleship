@@ -116,8 +116,6 @@ function checkSurrounding(square,lastSquare){
     return true
 }
 
-//morgen:make an array of board and check against it for hips instead of doing it by querying from dom
-//also the dragging probelm and solution proposed by gpt
 function dropShipOnBoard(lastSquare){
 
     let firstSquare = lastSquare - Number(shipToBeDragged.dataset.length)+1;
@@ -139,12 +137,6 @@ function dropShipOnBoard(lastSquare){
         //console.log(square,lastSquare,shipToBeDragged);
         let target = document.getElementById(id);
         target.classList.add('ship');
-        //console.log(target,id)
-        /*let isShip = target.classList[0];
-        
-        if(!isShip){
-            target.classList.add('ship');
-        }*/
 
     }
         let parent = shipToBeDragged.parentNode;
@@ -222,7 +214,7 @@ function saveShipsPositions(){
     for(let ship of currentPlayerShips){
         let l = ship[0] , r =ship[1], c = ship[2];
         player.board.recordShipCoords(l,r,c);
-        //console.log(player.board.coordinates,player.board.hits);
+        
     }
     
     player.setGrid(grid.map(row => [...row]));
@@ -300,10 +292,7 @@ function placeShipsRandomly(){
 
     player = null;
 
-    //console.log(grid,sizes.length);
 }
-//initiatePage(currentPlayer);
-export {initiatePage,clearPage,players,placeShipsRandomly, mode};
-//initiatePage(name)
 
-//for now this file is functionally complete,i might in the future add vertical positiong for ships and some css and code review
+export {initiatePage,clearPage,players,placeShipsRandomly, mode};
+

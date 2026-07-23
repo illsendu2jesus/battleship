@@ -10,14 +10,12 @@ function setupFirstPlayer() {
 
 function startGame() {
     clearPage();
-    //console.log(players[0].name,players[1].name)
+
     addGridsContainer()
 
     
     renderGrid(players[0].grid,players[0].name);
     renderGrid(players[1].grid,players[1].name);
-
-    //console.log(players[0].board.hits,players[1].board.hits);
 
     createReturnButton(addModeButtons);
 
